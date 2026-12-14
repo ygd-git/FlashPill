@@ -2,10 +2,11 @@
 <h1 align="center">FlashPill 闪回胶囊</h1>
 <p align="center"><strong>先发生，再决定要不要记录。</strong></p>
 <p align="center">原生 macOS 14+ · 0.1.3 · 简体中文界面 · <a href="README.en.md">English</a> · <a href="PRIVACY.md">隐私说明</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg"><strong>下载 DMG · Apple Silicon</strong></a> · <a href="https://ygd-git.github.io/FlashPill/">官网</a> · <a href="https://github.com/ygd-git/FlashPill/releases/tag/v0.1.3">版本说明</a> · <a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg.sha256">SHA-256</a></p>
 
 像相机的预录功能一样，FlashPill 在菜单栏运行，持续把最近一段屏幕画面留在内存里。遇到值得留下的瞬间，按 **⌃⌥R（Control + Option + R）**，把刚才的操作保存成 MP4。默认缓冲 60 秒，按一次保存最近 30 秒。
 
-**[▶ 观看 40 秒宣传片](docs/FlashPill.mp4)**　竖屏 · 中文 · MP4 · 14.3 MiB
+**[▶ 观看 38 秒宣传片](https://ygd-git.github.io/FlashPill/#video)**　竖屏 · 中文 · MP4 · 4.9 MiB
 
 ![FlashPill 从屏幕回放到保存片段的操作示意](docs/demo.gif)
 

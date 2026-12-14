@@ -17,7 +17,7 @@ codesign -d --entitlements - --xml dist/FlashPill.app
 
 - **签名**：本机开发使用 `NotchReplay Local` 以尽量延续授权。公开包强制 ad hoc，仅保留 `com.apple.security.device.audio-input = true`，不使用个人证书、私钥或描述文件。临时签名不等同于 Developer ID 签名或 Apple 公证；Gatekeeper 可能阻止启动，升级后可能需要重新授权。不要引导用户关闭系统安全机制。
 - **验收**：用隔离的测试账户检查 DMG 安装、首次授权、快捷键保存、声音开关、暂停和剪辑导出。新装默认保存到 `~/Movies/FlashPill`；升级优先沿用自定义位置，其次兼容已有的 `~/Movies/NotchReplay`。不要用临时签名包覆盖日常使用的本机签名版本。
-- **隐私**：公开前检查待发布的 Git 历史、安装包、截图、演示和元数据，排除个人路径、通知、真实录屏、音频、密钥及内部资料。`docs/demo.gif` 使用真实界面与合成素材，不是实录桌面。`docs/FlashPill.mp4` 为 40 秒竖版宣传片，`docs/video-cover.jpg` 为片中画面；发布前核对画面、配乐使用权及网页播放，勿放入其他私人录屏。
+- **隐私**：公开前检查待发布的 Git 历史、安装包、截图、演示和元数据，排除个人路径、通知、真实录屏、音频、密钥及内部资料。`docs/demo.gif` 使用真实界面与合成素材，不是实录桌面。`docs/FlashPill.mp4` 为 38 秒竖版宣传片，`docs/video-cover.jpg` 为片中画面；发布前核对画面、配乐使用权及网页播放，勿放入其他私人录屏。
 
 ## 2. 从标签到草稿
 

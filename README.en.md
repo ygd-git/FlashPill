@@ -2,10 +2,11 @@
 <h1 align="center">FlashPill 闪回胶囊</h1>
 <p align="center"><strong>Let it happen. Then decide what to keep.</strong></p>
 <p align="center">Native macOS 14+ · 0.1.3 · Simplified Chinese UI · <a href="README.md">简体中文</a> · <a href="PRIVACY.md#english">Privacy</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg"><strong>Download DMG · Apple Silicon</strong></a> · <a href="https://ygd-git.github.io/FlashPill/">Website</a> · <a href="https://github.com/ygd-git/FlashPill/releases/tag/v0.1.3">Release notes</a> · <a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg.sha256">SHA-256</a></p>
 
 Think of a camera’s pre-record mode, but for your Mac. FlashPill runs in the menu bar and keeps a rolling window of recent screen activity in memory. When something worth keeping happens, press **⌃⌥R (Control + Option + R)** to save it as an MP4. By default, FlashPill buffers 60 seconds and saves the last 30.
 
-**[▶ Watch the 40-second film](docs/FlashPill.mp4)**　Vertical · Chinese · MP4 · 14.3 MiB
+**[▶ Watch the 38-second film](https://ygd-git.github.io/FlashPill/#video)**　Vertical · Chinese · MP4 · 4.9 MiB
 
 ![Illustration of saving a recent screen replay with FlashPill](docs/demo.gif)
 

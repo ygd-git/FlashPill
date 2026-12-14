@@ -113,6 +113,7 @@ footer a{font-weight:600;color:var(--paper)}
  .cases,.setup,.privacy{grid-template-columns:1fr;gap:36px}.cases{margin-top:38px}.cases svg{float:left;margin:1px 17px 0 0;width:33px;height:33px}.cases h3,.cases .copy{margin-left:50px}.cases .copy{margin-top:7px}.privacy article{margin-top:25px}.privacy img{width:min(100%,435px)}.steps li{padding-left:36px}.setup .lead{margin-top:14px}footer{font-size:12px}.eyebrow{margin-bottom:14px}}
 @media(max-width:390px){.brand{font-size:19px}.brand img{width:36px;height:36px}.lang svg,.install-link svg{display:none}.install-link{padding:7px 11px}nav{gap:13px}.trigger{font-size:15px}.trigger kbd{font-size:13px}.demo-note::before{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+.download-dmg{display:inline-flex;align-items:center;gap:12px;margin:24px 0 12px;padding:12px 21px;background:var(--accent);color:var(--ink);border-radius:30px;font-weight:700}.download-dmg:hover{background:#ff957d}.release-meta{color:var(--muted);font-size:14px}.release-meta a{text-decoration:underline;text-underline-offset:4px}.release-meta a:hover{color:var(--accent)}footer{flex-wrap:wrap}
 </style>
 </head>
 <body id="top">
@@ -123,7 +124,7 @@ footer a{font-weight:600;color:var(--paper)}
     <a class="wide-link" href="#uses" data-en="Use cases">使用场景</a>
     <a class="wide-link" href="#privacy" data-en="Privacy">隐私</a>
     <button type="button" class="lang" id="language" lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span>English</span></button>
-    <a class="install-link" href="#install"><span data-en="Install">本地安装</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l10 10M4 13h9V4"/></svg></a>
+    <a class="install-link" href="#install"><span data-en="Download">下载安装</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l10 10M4 13h9V4"/></svg></a>
   </nav>
 </header>
 <main>
@@ -172,14 +173,14 @@ footer a{font-weight:600;color:var(--paper)}
         <p id="status" class="demo-note" role="status" aria-live="polite">交互示意 · 仅使用插画，不会录制屏幕或保存文件</p>
       </figcaption>
     </figure>
-    <a class="watch-link" href="#video"><span aria-hidden="true">▶</span><span data-en="Watch the film">观看宣传片</span><time datetime="PT40S">00:40</time></a>
+    <a class="watch-link" href="#video"><span aria-hidden="true">▶</span><span data-en="Watch the film">观看宣传片</span><time datetime="PT38S">00:38</time></a>
   </section>
   <section class="wrap block film" id="video" aria-labelledby="film-title">
     <div class="film-copy">
-      <p class="eyebrow" data-en="Product film · 00:40">产品宣传片 · 00:40</p>
-      <h2 id="film-title"><span data-en="A bug that ">这个 Bug，</span><span data-en="only happened once.">只出现了一次。</span></h2>
+      <p class="eyebrow" data-en="Product film · 00:38">产品宣传片 · 00:38</p>
+      <h2 id="film-title"><span data-en="The bug is gone. ">Bug 都消失了，</span><span data-en="Forgot to record?">才想起录屏？</span></h2>
       <p class="copy" data-en="The error vanishes before you can start recording. See how FlashPill saves the previous 30 seconds so you can trim the key moment, crop the error, and share it as a GIF.">报错消失了，才想起要录屏。看看如何捞回刚才的 30 秒，剪出关键几秒，框选报错区域，再把 GIF 发给同事。</p>
-      <a class="film-file" href="FlashPill.mp4" download="FlashPill.mp4"><span data-en="Download MP4">下载原片</span> ↓ <small>14.3 MiB</small></a>
+      <a class="film-file" href="FlashPill.mp4" download="FlashPill.mp4"><span data-en="Download MP4">下载视频</span> ↓ <small>4.9 MiB</small></a>
     </div>
     <figure class="player">
       <video controls playsinline preload="none" poster="video-cover.jpg" width="1080" height="1920" aria-labelledby="film-title" aria-describedby="film-caption">
@@ -231,9 +232,11 @@ footer a{font-weight:600;color:var(--paper)}
   </section>
   <section class="wrap block setup" id="install">
     <div>
-      <p class="eyebrow">03 / <span data-en="Local setup">本地安装</span></p>
+      <p class="eyebrow">03 / <span data-en="Download &amp; install">下载安装</span></p>
       <h2 data-en="Save your first replay.">存下第一次回放。</h2>
       <p class="lead" data-en="macOS 14+ · Apple Silicon DMG · Simplified Chinese UI">macOS 14+ · 安装包适用 Apple Silicon · 简体中文界面</p>
+      <a class="download-dmg" href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg"><span aria-hidden="true">↓</span><span data-en="Download DMG · v0.1.3">下载 DMG · v0.1.3</span></a>
+      <p class="release-meta"><a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg.sha256">SHA-256</a> · <a href="https://github.com/ygd-git/FlashPill/releases/tag/v0.1.3" data-en="Release notes">版本说明</a> · <a href="https://github.com/ygd-git/FlashPill">GitHub</a></p>
     </div>
     <ol class="steps">
       <li>
@@ -258,7 +261,7 @@ open dist/FlashPill.app</code></pre>
     </ol>
   </section>
 </main>
-<footer class="wrap"><span>FlashPill &nbsp; · &nbsp; v0.1.3 &nbsp; · &nbsp; MIT</span><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+<footer class="wrap"><span>FlashPill &nbsp; · &nbsp; v0.1.3 &nbsp; · &nbsp; MIT</span><a href="https://github.com/ygd-git/FlashPill">GitHub ↗</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
 <script>
 'use strict';
 const language = document.getElementById('language');
