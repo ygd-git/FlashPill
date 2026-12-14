@@ -1,0 +1,114 @@
+name: FlashPill CI
+
+'on':
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - name: Check tag before building
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          set -euo pipefail
+          version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo 'Expected vX.Y.Z matching CFBundleShortVersionString' >&2
+            exit 1
+          fi
+          [[ "$(uname -m)" == arm64 ]]
+
+      - name: Test
+        run: swift test -j 2
+
+      - name: Package and inspect the app inside the DMG
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          FLASHPILL_SIGNING: adhoc
+        run: |
+          set -euo pipefail
+          ./Scripts/package_dmg.sh
+          version=${GITHUB_REF_NAME#v}
+          dmg="FlashPill-$version.dmg"
+          mount=$(mktemp -d "$RUNNER_TEMP/flashpill.XXXXXX")
+          hdiutil attach -readonly -nobrowse -mountpoint "$mount" "dist/$dmg"
+          trap 'hdiutil detach "$mount"' EXIT
+          app="$mount/FlashPill.app"
+          info="$app/Contents/Info.plist"
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$info")" == "$version" ]]
+          [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$info")" == com.notchreplay.app ]]
+          [[ "$(lipo -archs "$app/Contents/MacOS/FlashPill")" == arm64 ]]
+          codesign --verify --deep --strict "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | grep -Fx 'Signature=adhoc'
+          codesign -d --entitlements - --xml "$app" | python3 -c '
+          import plistlib, sys
+          ent = plistlib.loads(sys.stdin.buffer.read())
+          if len(ent) != 1 or ent.get("com.apple.security.device.audio-input") is not True:
+              sys.exit("Expected only the audio-input entitlement")'
+          mkdir release
+          cp "dist/$dmg" release/
+          cd release
+          shasum -a 256 "$dmg" > "$dmg.sha256"
+
+      - name: Transfer only the verified DMG and checksum
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: flashpill-arm64
+          path: release/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  draft:
+    needs: test
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency: flashpill-release-${{ github.ref }}
+    permissions:
+      contents: write
+    steps:
+      # No checkout and no execution of code from the build artifact.
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: flashpill-arm64
+          path: release
+
+      - name: Create a new draft only
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$GITHUB_REF_NAME
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          dmg="FlashPill-${tag#v}.dmg"
+          [[ -s "$dmg" && -s "$dmg.sha256" ]]
+          sha256sum "$dmg" | cmp - "$dmg.sha256"
+          # The list endpoint includes drafts for a writer; fail closed on API errors.
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$tags"; then
+            echo 'A release or draft already exists for this tag; inspect it manually.' >&2
+            exit 1
+          fi
+          gh release create "$tag" "$dmg" "$dmg.sha256" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "FlashPill 闪回胶囊 $tag" \
+            --notes 'macOS 14+ · Apple Silicon (arm64) · 临时签名（ad hoc），未经 Apple 公证。请先核对随附的 SHA-256 校验文件。'

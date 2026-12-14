@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh_CN</string>
+    <key>CFBundleDisplayName</key>
+    <string>FlashPill 闪回胶囊</string>
+    <key>CFBundleExecutable</key>
+    <string>FlashPill</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.notchreplay.app</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>FlashPill</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.1.3</string>
+    <key>CFBundleVersion</key>
+    <string>5</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.video</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>启用麦克风后，FlashPill 会在回放缓冲期间采集你的声音，并将声音与画面一起保存到本机 MP4。可随时在声音录制设置中关闭。</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>FlashPill 在内存中缓冲屏幕画面及你选择的系统声音，以便随时保存回放。锁屏或暂停会清空缓冲。</string>
+</dict>
+</plist>

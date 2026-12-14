@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101012">
+<title>FlashPill 闪回胶囊 · Mac 屏幕回放</title>
+<meta name="description" content="先发生，再决定要不要记录。FlashPill 是一款原生 Mac 屏幕回放工具，按 Control + Option + R 保存刚才的画面。">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{color-scheme:dark;--ink:#101012;--paper:#faf5e9;--accent:#ff795b;--muted:#b6b3b1;--line:#ffffff24;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ol,pre{margin:0}
+body{background:var(--ink);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:5px;border-radius:8px}
+::selection{background:#ff795b;color:#171114}
+.wrap{width:min(1112px,90%);margin-inline:auto}
+header,nav,.brand,.lang,.install-link,.trigger,.demo-note,footer,.legend,.frame-label{display:flex;align-items:center}
+header,footer,.legend{justify-content:space-between}
+header{height:82px;gap:16px}
+.brand{font-weight:750;letter-spacing:-.045em;font-size:23px;gap:9px;line-height:1.1}
+.brand img{width:46px;height:46px;object-fit:contain;margin-left:-5px}
+.brand span{font-size:14px;font-weight:500;letter-spacing:.01em;color:#cdc9c2;white-space:nowrap}
+nav{gap:clamp(18px,2.9vw,38px);font-size:14px;font-weight:550;color:#d1cec8}
+nav a:hover,.lang:hover,footer a:hover{color:var(--accent)}
+.lang{gap:7px;min-height:42px;white-space:nowrap}
+.lang svg{width:17px;height:17px}
+.install-link{border:1px solid #ffffff42;padding:8px 17px;border-radius:32px;gap:10px;color:var(--paper)}
+.install-link svg{width:15px;height:15px}
+.install-link:hover{border-color:currentColor}
+.hero{text-align:center;padding:clamp(32px,6vh,76px) 0 clamp(62px,10vh,108px);background:radial-gradient(ellipse 55% 36% at 50% 57%,#fa674212,transparent 95%)}
+h1{font-size:clamp(54px,6.36vw,87px);font-weight:800;line-height:1.12;letter-spacing:-.055em;text-wrap:balance}
+h1 .first,h1 .second{display:block;white-space:nowrap}
+h1 .first{display:flex;justify-content:center;align-items:center;padding-left:.53em;gap:.22em}
+.rewind{width:1.18em;height:.82em;transform:rotate(-8deg);color:var(--accent);flex:none}
+h1 .second{margin-top:.055em;padding-left:.82em}
+h1 em{color:var(--accent);font-style:normal}
+:lang(en) h1{font-size:clamp(54px,6.6vw,90px);line-height:1.04;letter-spacing:-.062em}
+:lang(en) h1 .second,:lang(en) h1 .first{padding:0}
+:lang(en) h1 .rewind{width:1.03em}
+.intro{font-size:clamp(16px,1.46vw,20px);color:#ccc8c1;margin:21px auto 0;max-width:700px;text-wrap:balance;line-height:1.55}
+.demo{width:min(976px,88%);margin:clamp(35px,5.5vh,60px) auto 0;--past:33.333333%;--gutter:5px}
+.timeline{position:relative;isolation:isolate}
+.ribbon{height:clamp(110px,11vw,145px);position:relative;overflow:hidden;border-radius:15px;background:#241e2b}
+.scenery,.slits,.shade,.focus,.select-edge{position:absolute;inset:0}
+.scenery{width:100%;height:100%;display:block}
+.slits{background:linear-gradient(90deg,var(--ink) 0 var(--gutter),transparent var(--gutter)) repeat-x;background-size:calc(100% / 12) 100%;left:calc(var(--gutter) / -2);right:calc(var(--gutter) / 2 * -1);pointer-events:none}
+.shade{right:calc(100% - var(--past));background:#0e0d12b5;opacity:0;transition:opacity .34s}
+.focus{left:var(--past);border:2px solid var(--accent);border-radius:11px;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 0 24px #ff79402b,inset 0 0 16px #ff794030}
+.focus::before,.focus::after{content:'';position:absolute;top:calc(50% - 13px);width:9px;height:26px;border-radius:5px;background:var(--accent)}
+.focus::before{left:-5px}.focus::after{right:-5px}
+.select-edge{inset:-7px -1px -7px auto;width:3px;border-radius:3px;background:var(--paper);box-shadow:0 0 10px #ffd1ac70;transition:right .58s cubic-bezier(.22,.8,.24,1),background .28s}
+.select-edge::before{content:'';position:absolute;left:-4px;top:-2px;width:11px;height:11px;transform:rotate(45deg);border-radius:3px 3px 2px;background:inherit}
+.frame-label{position:absolute;left:calc(var(--past) + 14px);top:13px;font:600 12px/1 var(--mono);color:var(--ink);background:var(--accent);padding:6px 9px;border-radius:6px;gap:5px;opacity:0;transform:translateY(4px)}
+.captured .shade,.captured .focus,.captured .frame-label{opacity:1}
+.captured .focus{transition-delay:.45s;animation:reveal .6s cubic-bezier(.22,.8,.24,1)}
+.captured .frame-label{transition:opacity .3s .52s,transform .3s .52s;transform:none}
+.captured .select-edge{right:calc(100% - var(--past) - 1px);background:var(--accent)}
+@keyframes reveal{from{clip-path:inset(-20% -10% -20% 100%)}to{clip-path:inset(-20% -10% -20% -10%)}}
+.ticks{height:12px;margin-top:12px;background:linear-gradient(90deg,#848085 1px,transparent 1px) 0 0/calc(100% / 12) 12px repeat-x,linear-gradient(90deg,#49474b 1px,transparent 1px) 0 0/calc(100% / 60) 6px repeat-x;border-right:1px solid #848085}
+.legend{font:12px/1.5 var(--mono);color:#aaa7a6;margin-top:5px;position:relative;min-height:18px}
+.legend span:nth-child(2),.legend span:nth-child(3){position:absolute;transform:translateX(-50%)}
+.legend span:nth-child(2){left:var(--past)}.legend span:nth-child(3){left:66.666667%}
+.legend span:last-child,.captured .legend span:nth-child(2){color:var(--accent)}
+.trigger{justify-content:center;gap:12px;background:var(--accent);color:#22140e;min-height:56px;border-radius:40px;margin:25px auto 0;padding:11px 21px 11px 25px;font-size:17px;font-weight:700;box-shadow:inset 0 1px 0 #ffffff45,0 12px 44px #ff6a4218;transition:transform .2s,background .2s}
+.trigger svg{width:23px;height:23px}
+.trigger:hover{transform:translateY(-2px);background:#ff9072}
+.trigger:active{transform:scale(.98)}
+.trigger kbd{font:600 16px/1.1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.07em;border:1px solid #3619094a;border-bottom-width:2px;border-radius:7px;padding:5px 7px}
+.captured .trigger{background:var(--paper)}
+.demo-note{justify-content:center;color:#a8a5a4;font-size:13px;gap:7px;margin-top:14px;line-height:1.6;text-wrap:balance}
+.demo-note::before{content:'';height:6px;width:6px;flex:none;background:var(--accent);border-radius:50%}
+.block{border-top:1px solid var(--line);padding-block:clamp(60px,8vw,108px)}
+.eyebrow{font:600 12px/1.5 var(--mono);letter-spacing:.13em;color:var(--accent);text-transform:uppercase;margin-bottom:18px}
+h2{font-size:clamp(33px,4vw,55px);letter-spacing:-.048em;line-height:1.18;text-wrap:balance;font-weight:720}
+h3{font-size:21px;letter-spacing:-.025em;line-height:1.36;font-weight:650}
+.copy{margin-top:11px;color:var(--muted);line-height:1.8;font-size:16px}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin-top:54px}
+.cases svg{width:42px;height:42px;display:block;color:var(--accent);margin-bottom:22px}
+.privacy,.setup{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.privacy article{margin-top:31px}
+.privacy figure{position:relative;isolation:isolate}
+.privacy figure::before{content:'';position:absolute;inset:-5%;background:radial-gradient(ellipse,#fd795430,transparent 72%);z-index:-1}
+.privacy img{display:block;height:auto;width:100%;max-width:490px;margin:auto;filter:drop-shadow(0 20px 35px #0003)}
+.setup{grid-template-columns: .8fr 1.2fr;align-items:start}
+.setup .lead{margin-top:20px;color:#c8c3be;font-size:16px}
+.steps{list-style:none;padding:0;counter-reset:step}
+.steps li{padding:0 0 30px 47px;position:relative;counter-increment:step}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:counter(step,decimal-leading-zero);font:500 14px/30px var(--mono);color:var(--accent);position:absolute;left:0;top:0}
+code{font-family:var(--mono);font-size:.91em;color:var(--paper);overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);margin-top:20px;padding-top:15px}
+summary{cursor:pointer;color:#e6e1d8;font-size:15px}
+pre{background:#1d1c20;border:1px solid var(--line);margin-top:12px;padding:15px;border-radius:12px;font-size:14px;white-space:pre-wrap;word-break:break-word;user-select:all}
+footer{border-top:1px solid var(--line);padding:28px 0 34px;font-size:13px;color:var(--muted);gap:14px}
+footer a{font-weight:600;color:var(--paper)}
+.watch-link,.film-file{display:inline-flex;gap:10px;align-items:center;font-size:15px;font-weight:600;min-height:44px;margin-top:12px}
+.watch-link>span:first-child,.film-file,.watch-link:hover{color:var(--accent)}
+.watch-link time,.film-file small{font:500 13px var(--mono);color:var(--muted)}
+.film{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:7%;padding-block:clamp(42px,5vh,74px);background:radial-gradient(ellipse 39% 55% at 74% 50%,#ff614016,transparent)}
+.film-copy{max-width:470px;margin:auto}.film-copy h2{max-width:8em}.film-copy h2:lang(zh-Hans) span{display:inline-block;white-space:nowrap}.film-copy:lang(en) h2{max-width:12em}.film-copy .copy{margin-top:21px;max-width:27em}
+.player{width:min(100%,365px,39vh);justify-self:center;text-align:center}.player video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#080808;box-shadow:0 0 0 1px var(--line),0 25px 50px #0004}.player video:fullscreen{border-radius:0;object-fit:contain;height:100%}.player figcaption{color:var(--muted);font-size:12px;line-height:1.6;margin-top:13px}
+@media(max-width:700px){.film{grid-template-columns:1fr;gap:20px;text-align:center}.film-copy h2{max-width:none;font-size:clamp(23px,6.5vw,37px)}.film-copy .copy{margin:12px auto 0}.film-file{margin-top:4px}.player{width:min(92%,335px,40svh)}.hero{padding-bottom:30px}}
+@media(max-height:500px){.player{width:min(100%,268px)}}
+@media(max-width:850px){.wrap{width:89%}.privacy,.setup{gap:6%}.demo{width:89%}.cases{gap:4%}.copy{font-size:15px}.privacy h3,.setup h3{font-size:19px}.hero{padding-top:46px}.brand span{display:none}.setup{grid-template-columns:.7fr 1.3fr}}
+@media(max-width:700px){
+ header{height:68px}.brand{font-size:21px;gap:5px}.brand img{width:41px;height:41px}.wide-link{display:none}nav{gap:16px;font-size:13px}.install-link{padding:7px 13px;gap:6px}.lang{gap:5px}
+ .hero{padding:clamp(42px,7vh,65px) 0 60px}h1{font-size:10.3vw;line-height:1.21;letter-spacing:-.07em}:lang(en) h1{font-size:8.1vw;line-height:1.12}.intro{width:86%;max-width:410px;font-size:16px;line-height:1.7;margin-top:19px}
+ .demo{margin-top:39px;--gutter:3px}.ribbon{height:clamp(95px,23vw,130px);border-radius:10px}.slits{background-size:calc(100% / 6) 100%}.scenery{width:153%;left:-27%}.ticks{background-size:calc(100% / 6) 10px,calc(100% / 30) 5px}.legend{font-size:11px}.trigger{font-size:16px;padding:11px 19px;gap:9px;min-height:53px}.trigger kbd{font-size:14px}.demo-note{font-size:12px}.frame-label{font-size:10px;top:9px;left:calc(var(--past) + 10px)}
+ .cases,.setup,.privacy{grid-template-columns:1fr;gap:36px}.cases{margin-top:38px}.cases svg{float:left;margin:1px 17px 0 0;width:33px;height:33px}.cases h3,.cases .copy{margin-left:50px}.cases .copy{margin-top:7px}.privacy article{margin-top:25px}.privacy img{width:min(100%,435px)}.steps li{padding-left:36px}.setup .lead{margin-top:14px}footer{font-size:12px}.eyebrow{margin-bottom:14px}}
+@media(max-width:390px){.brand{font-size:19px}.brand img{width:36px;height:36px}.lang svg,.install-link svg{display:none}.install-link{padding:7px 11px}nav{gap:13px}.trigger{font-size:15px}.trigger kbd{font-size:13px}.demo-note::before{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top"><img src="icon.png" width="46" height="46" alt="">FlashPill<span data-en="for Mac">闪回胶囊</span></a>
+  <nav>
+    <a class="wide-link" href="#video" data-en="Watch film">宣传片</a>
+    <a class="wide-link" href="#uses" data-en="Use cases">使用场景</a>
+    <a class="wide-link" href="#privacy" data-en="Privacy">隐私</a>
+    <button type="button" class="lang" id="language" lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span>English</span></button>
+    <a class="install-link" href="#install"><span data-en="Install">本地安装</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l10 10M4 13h9V4"/></svg></a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1><span class="first"><svg aria-hidden="true" viewBox="0 0 112 78" class="rewind" fill="currentColor"><path d="M44 6Q54-1 54 12V66Q54 79 44 72L5 45Q-3 39 5 33Z"/><path d="M101 6Q111-1 111 12V66Q111 79 101 72L62 45Q54 39 62 33Z"/></svg><span data-en="Let it happen.">先发生，</span></span><span class="second"><span data-en="Then decide what to ">再决定要不要</span><em data-en="keep.">记录。</em></span></h1>
+    <p class="intro" data-en="Instant replay for Mac. Press Control + Option + R to save the last 30 seconds of your screen.">桌面常驻一颗「闪回胶囊」，按 ⌃⌥R 捞回刚才 30 秒。</p>
+    <figure class="demo" id="demo">
+      <div class="timeline" aria-hidden="true">
+        <div class="ribbon">
+          <!-- Original panoramic strip. The last eight of twelve frames represent 30 seconds. -->
+          <svg class="scenery" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#30263e"/><stop offset=".37" stop-color="#a94f57"/><stop offset=".69" stop-color="#ff8b60"/><stop offset="1" stop-color="#ffdea2"/></linearGradient>
+              <radialGradient id="glow"><stop stop-color="#ffea98"/><stop offset=".29" stop-color="#ff9957"/><stop offset=".7" stop-color="#ff6d51" stop-opacity=".5"/><stop offset="1" stop-color="#ff6950" stop-opacity="0"/></radialGradient>
+              <linearGradient id="face" x2="0" y2="1"><stop stop-color="#fff5c9"/><stop offset="1" stop-color="#ffb36d"/></linearGradient>
+              <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#f8906d"/><stop offset="1" stop-color="#663749"/></linearGradient>
+              <linearGradient id="haze"><stop stop-color="#412634"/><stop offset=".56" stop-color="#d05b49"/><stop offset="1" stop-color="#512d42"/></linearGradient>
+              <pattern id="stars" width="284" height="80" patternUnits="userSpaceOnUse" fill="#fff4dd"><circle cx="18" cy="23" r="1.2"/><circle cx="142" cy="40" r=".9"/><circle cx="212" cy="9" r="1"/><circle cx="52" cy="48" r=".7"/><circle cx="115" cy="7" r=".7"/><circle cx="249" cy="28" r=".8"/><circle cx="170" cy="13" r=".65"/></pattern>
+              <path id="pine" d="M0 0l-4 15 2-1-5 12 3-1-6 12 4-1-8 13h12v8h4v-8h12L6 36l4 1-6-12 3 1-5-12 2 1Z"/>
+              <g id="wood"><use href="#pine" transform="translate(0 7) scale(.88)"/><use href="#pine" x="15"/><use href="#pine" transform="translate(29 24) scale(.6)"/><use href="#pine" transform="translate(41 13) scale(.8)"/><use href="#pine" transform="translate(54 25) scale(.62)"/></g>
+            </defs>
+            <path fill="url(#sky)" d="M0 0h1200v180H0z"/><path fill="url(#stars)" opacity=".75" d="M0 0h1200v60H0z"/>
+            <ellipse fill="url(#glow)" cx="650" cy="94" rx="385" ry="185"/>
+            <circle fill="url(#face)" cx="650" cy="80" r="39"/>
+            <path fill="#ffbd8a" opacity=".48" d="M228 39l79-3 16-3 32 1 64 4zm276 47 58-4 12-4h17l24 5 76 4zm224-38 54-4 29 1 38 3zm140-21 23-3h39l17 3 66 2z"/>
+            <path fill="url(#haze)" d="M0 96l65-18 21 6 58-19 21 2 16-9 53 27 48-16 65 26 43-13 22 4 40-20 48 26 40-7 52 22 28-7 31 5 37-10 18 3 19-12 63-18 26 8 18-8 15 1 34-22 64 37 46-9 77 13 44-18 79 16v50H0Z"/>
+            <path fill="#663044" d="M0 78l25 5 63-31 18 6 28-14 21 2 34 19 21-3 30 16 26-5 27 4 34 20 47 6 19-3 56 20 45-15 16 1 18-4 64 24 83-3 54-18 23 6 46-23 34-2 60-26 27 3 42-15 39-26 22 10 59 42 56 28 28-15v54H0Z"/>
+            <path fill="#392338" d="M0 22l78 49 26 3 37 16 37-5 62 27 29-4 66 10 37-6 42 2 34 13 88 7 106 2 152-27 26-12 25 2 58-24 31 5 58-19 63 22 45-35 31 3 49-26v118H0Z"/>
+            <path fill="url(#lake)" d="M0 132h1200v48H0z"/>
+            <path fill="#ffd288" d="M577 132h148l-76 3 50 1-74 2 62 2-94 2 65 2-83 3 125 2-53 2 69 2-140 1 47 2-87 3 172-1-144 5 125 2-105 2 153 2-142 3 184 3-208 1 139 4H546Z" opacity=".72"/>
+            <path fill="#201829" d="M0 61l95 46 93-6 61 11 42-2 84 22 46-3 65 10 69 4-112 5 39 5-122 9 182 18H0ZM1200 52l-110 32-56 28-47-4-55 15-51-1-70 14-93 5 91 3-58 6 99 3-32 7 149 9-65 11h298Z"/>
+            <g fill="#171421"><use href="#wood" x="8" y="46"/><use href="#wood" x="62" y="69"/><use href="#wood" x="126" y="61"/><use href="#wood" x="175" y="76"/><use href="#wood" transform="translate(250 90) scale(.72)"/><use href="#wood" transform="translate(296 102) scale(.56)"/><use href="#wood" transform="translate(385 114) scale(.43)"/><use href="#wood" transform="translate(869 108) scale(.52)"/><use href="#wood" transform="translate(923 95) scale(.65)"/><use href="#wood" x="989" y="72"/><use href="#wood" x="1051" y="52"/><use href="#wood" x="1114" y="43"/><use href="#wood" x="1154" y="32"/></g>
+            <path fill="none" stroke="#321f30" stroke-linecap="round" stroke-width="2" d="M514 48q7-1 11 4 3-6 10-7m6-12q6 0 9 3 3-5 9-6m4 29q5 0 8 3 3-4 8-5"/>
+          </svg>
+          <div class="slits"></div><div class="shade"></div>
+        </div>
+        <div class="focus"></div><div class="select-edge"></div><span class="frame-label">00:30 · MP4</span>
+      </div>
+      <div class="ticks" aria-hidden="true"></div>
+      <div class="legend" aria-hidden="true"><span>−00:45</span><span>−00:30</span><span>−00:15</span><span data-en="NOW">现在</span></div>
+      <figcaption>
+        <button type="button" class="trigger" id="capture" aria-describedby="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2"/></svg>
+          <span id="action">捕获过去 30 秒</span><kbd aria-hidden="true">⌃⌥R</kbd>
+        </button>
+        <p id="status" class="demo-note" role="status" aria-live="polite">交互示意 · 仅使用插画，不会录制屏幕或保存文件</p>
+      </figcaption>
+    </figure>
+    <a class="watch-link" href="#video"><span aria-hidden="true">▶</span><span data-en="Watch the film">观看宣传片</span><time datetime="PT40S">00:40</time></a>
+  </section>
+  <section class="wrap block film" id="video" aria-labelledby="film-title">
+    <div class="film-copy">
+      <p class="eyebrow" data-en="Product film · 00:40">产品宣传片 · 00:40</p>
+      <h2 id="film-title"><span data-en="A bug that ">这个 Bug，</span><span data-en="only happened once.">只出现了一次。</span></h2>
+      <p class="copy" data-en="The error vanishes before you can start recording. See how FlashPill saves the previous 30 seconds so you can trim the key moment, crop the error, and share it as a GIF.">报错消失了，才想起要录屏。看看如何捞回刚才的 30 秒，剪出关键几秒，框选报错区域，再把 GIF 发给同事。</p>
+      <a class="film-file" href="FlashPill.mp4" download="FlashPill.mp4"><span data-en="Download MP4">下载原片</span> ↓ <small>14.3 MiB</small></a>
+    </div>
+    <figure class="player">
+      <video controls playsinline preload="none" poster="video-cover.jpg" width="1080" height="1920" aria-labelledby="film-title" aria-describedby="film-caption">
+        <source src="FlashPill.mp4" type="video/mp4">
+        <a href="FlashPill.mp4" data-en="Open video">打开视频</a>
+      </video>
+      <figcaption id="film-caption" data-en="Product illustration · Chinese text · Music">产品操作示意 · 中文画面 · 含配乐</figcaption>
+    </figure>
+  </section>
+  <section class="wrap block" id="uses">
+    <p class="eyebrow">01 / <span data-en="Use cases">使用场景</span></p>
+    <h2 data-en="The moments you can’t plan for.">总有些瞬间，来不及点录制。</h2>
+    <div class="cases">
+      <article>
+        <svg viewBox="0 0 44 44" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="36" height="30" rx="6"/><path d="M4 15h36M10 10.5h1m4 0h1m6 10v6m0 4h.1"/></svg>
+        <h3 data-en="A bug flashes by">一闪而过的异常</h3>
+        <p class="copy" data-en="Save the clicks that led up to the error. Trim the clip and attach it to your bug report.">报错一闪就消失了？把出错前的几次点击存下来，剪出关键步骤，附在问题报告里。</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 44 44" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9l29 13-12 3-6 12zM29 5v6m10 0-5 5M17 5l3 5"/></svg>
+        <h3 data-en="A shortcut finally clicks">刚才那步怎么做的？</h3>
+        <p class="copy" data-en="Replay a quick sequence at half speed and follow the pointer to see exactly which menu you used.">误打误撞找到了一个好用的操作。用 0.5 倍速慢放，跟着指针再走一遍。</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 44 44" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 9h22a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6V15a6 6 0 0 1 6-6Z"/><path d="M18 16l10 6-10 6z" fill="currentColor"/></svg>
+        <h3 data-en="A demo worth sharing">演示刚好做对了</h3>
+        <p class="copy" data-en="Crop out the rest of your desktop. Export just the interaction as a silent GIF for your teammates.">不用为录屏再演一遍。裁掉无关区域，把刚才的操作导出为无声 GIF，发给同事。</p>
+      </article>
+    </div>
+  </section>
+  <section class="wrap block privacy" id="privacy">
+    <div>
+      <p class="eyebrow">02 / <span data-en="Privacy &amp; controls">隐私与设置</span></p>
+      <h2 data-en="Your replay stays on your Mac.">回放留在你的 Mac 上。</h2>
+      <article>
+        <h3 data-en="In memory until you save">先在内存里，保存才写入文件</h3>
+        <p class="copy" data-en="While active, FlashPill continuously captures one screen. The rolling buffer defaults to 60 seconds, with settings from 15 seconds to 5 minutes. Available footage depends on elapsed time and memory limits.">开启后持续采集一块屏幕，画面在内存里滚动更新。默认缓冲 60 秒，可设为 15 秒至 5 分钟。实际能回放多久，取决于已采集时长和内存上限等因素。</p>
+      </article>
+      <article>
+        <h3 data-en="Audio is off by default">声音默认关闭</h3>
+        <p class="copy" data-en="Turn on system audio and your microphone separately. Pause before opening sensitive content: notifications and private windows can appear in a replay.">系统声音和麦克风可以分别开启。通知和私密窗口也可能入镜，处理敏感内容前请先暂停。</p>
+      </article>
+      <article>
+        <h3 data-en="Pause to clear the buffer">暂停即清空缓冲</h3>
+        <p class="copy" data-en="Pausing, locking your Mac or putting it to sleep clears unsaved footage. Saved files stay put. FlashPill doesn’t upload them, but a synced folder may.">暂停、锁屏或睡眠会清空未保存的音画，不会删除已保存的文件。应用不主动上传录屏；如果把文件存入同步目录，同步服务可能会上传它们。</p>
+      </article>
+    </div>
+    <figure><img width="490" height="618" src="settings.png" loading="lazy" decoding="async" alt="闪回胶囊的 macOS 设置窗口：回放时长、声音和画质选项" id="settings"></figure>
+  </section>
+  <section class="wrap block setup" id="install">
+    <div>
+      <p class="eyebrow">03 / <span data-en="Local setup">本地安装</span></p>
+      <h2 data-en="Save your first replay.">存下第一次回放。</h2>
+      <p class="lead" data-en="macOS 14+ · Apple Silicon DMG · Simplified Chinese UI">macOS 14+ · 安装包适用 Apple Silicon · 简体中文界面</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3 data-en="Install FlashPill">安装闪回胶囊</h3>
+        <p class="copy"><span data-en="Open ">打开 </span><code>FlashPill-0.1.3.dmg</code><span data-en=", drag FlashPill.app into Applications, then launch it from there.">，把 FlashPill.app 拖进「应用程序」文件夹，再从那里打开。</span></p>
+        <p class="copy" data-en="Save pending clips and quit NotchReplay before switching. The community DMG is ad hoc signed, not notarized by Apple. Verify its source and checksum before use.">从 NotchReplay 升级，请先保存回放并退出旧版。社区版使用临时签名，未经 Apple 公证，请核对来源和校验值。</p>
+        <details>
+          <summary data-en="Have the source instead? Build locally">已有源码？从本机编译运行</summary>
+          <p class="copy" data-en="Use Xcode with the macOS SDK and Swift 5.10 or later. Run these commands in the directory containing Package.swift. After rebuilding with ad hoc signing, macOS may request permission again.">准备好带 macOS SDK 和 Swift 5.10 或更新版本的 Xcode 工具链，在包含 Package.swift 的目录中运行以下命令。使用临时签名重新构建后，系统可能需要重新授权。</p>
+          <pre><code>FLASHPILL_SIGNING=adhoc ./Scripts/build_app.sh &amp;&amp;
+open dist/FlashPill.app</code></pre>
+        </details>
+      </li>
+      <li>
+        <h3 data-en="Allow screen recording">在菜单栏开启屏幕回放</h3>
+        <p class="copy" data-en="Click the FlashPill menu bar icon and follow the prompt to grant Screen Recording permission under System Settings → Privacy &amp; Security. Reopen the app if macOS asks.">点击菜单栏里的闪回胶囊图标，按提示在「系统设置 → 隐私与安全性」中授予屏幕录制权限。如系统要求，请重新打开应用。</p>
+      </li>
+      <li>
+        <h3 data-en="Press Control + Option + R">按下 Control + Option + R</h3>
+        <p class="copy"><span data-en="Once capture is active, try a few clicks, then press the shortcut. It saves up to the last 30 seconds by default. New installations save MP4 files to ">确认开始缓冲后，操作几秒再按快捷键。默认回放最近 30 秒，不足时只保存已有画面。全新安装的 MP4 默认保存在 </span><code>~/Movies/FlashPill</code><span data-en=". Upgrades keep your previous save folder.">，升级时沿用原有保存目录。</span></p>
+      </li>
+    </ol>
+  </section>
+</main>
+<footer class="wrap"><span>FlashPill &nbsp; · &nbsp; v0.1.3 &nbsp; · &nbsp; MIT</span><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+<script>
+'use strict';
+const language = document.getElementById('language');
+const demo = document.getElementById('demo');
+const capture = document.getElementById('capture');
+const copy = Array.from(document.querySelectorAll('[data-en]'), el => ({el, zh: el.textContent, en: el.dataset.en}));
+const settings = document.getElementById('settings');
+const zhAlt = settings.alt;
+const zhTitle = document.title;
+let english = false;
+function renderDemo() {
+  const captured = demo.classList.contains('captured');
+  const action = captured ? ['再试一次', 'Try again'] : ['捕获过去 30 秒', 'Capture the last 30s'];
+  const status = captured ? ['已模拟截取橙框内的 30 秒 · 未录屏，未保存文件', '30 seconds selected in orange. Simulation only — no recording or file saved.'] : ['交互示意 · 仅使用插画，不会录制屏幕或保存文件', 'Interactive illustration only. No screen recording or files saved.'];
+  document.getElementById('action').textContent = action[Number(english)];
+  document.getElementById('status').textContent = status[Number(english)];
+  capture.querySelector('kbd').hidden = captured;
+}
+capture.addEventListener('click', () => {
+  demo.classList.toggle('captured');
+  renderDemo();
+});
+language.addEventListener('click', () => {
+  english = !english;
+  document.documentElement.lang = english ? 'en' : 'zh-Hans';
+  document.title = english ? 'FlashPill · Instant replay for Mac' : zhTitle;
+  language.lang = english ? 'zh-Hans' : 'en';
+  language.querySelector('span').textContent = english ? '中文' : 'English';
+  for (const item of copy) item.el.textContent = english ? item.en : item.zh;
+  settings.alt = english ? 'FlashPill settings on macOS: replay duration, audio and video quality options (in Chinese)' : zhAlt;
+  renderDemo();
+});
+</script>
+</body>
+</html>
