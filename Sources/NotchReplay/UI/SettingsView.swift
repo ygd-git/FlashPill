@@ -6,9 +6,28 @@ import SwiftUI
 struct SettingsView: View {
     @ObservedObject var settings: SettingsStore
     @ObservedObject var coordinator: AppCoordinator
+    let updates: UpdateCenter
     let resetHUDPosition: () -> Void
+    @State private var about = false
 
     var body: some View {
+        VStack(spacing: 0) {
+            Picker("设置页面", selection: $about) {
+                Text("回放设置").tag(false)
+                Text("关于与反馈").tag(true)
+            }.labelsHidden().pickerStyle(.segmented).frame(width: 258).padding(.vertical, 12)
+            Divider()
+            if about {
+                AboutPane(center: updates).tint(Color(red: 0.89, green: 0.25, blue: 0.18))
+            } else {
+                recordingForm
+            }
+        }
+        .frame(width: 560, height: 602)
+        .onAppear { coordinator.refreshMicrophones() }
+    }
+
+    private var recordingForm: some View {
         Form {
             Section("缓冲与时长") {
                 Picker("最大内存缓冲时长", selection: $settings.bufferDurationSeconds) {
@@ -143,8 +162,6 @@ struct SettingsView: View {
                 .padding(.horizontal, 20).padding(.vertical, 12)
             }.background(.bar)
         }
-        .frame(width: 490, height: 590)
-        .onAppear { coordinator.refreshMicrophones() }
     }
 
     private var soundSettings: some View {

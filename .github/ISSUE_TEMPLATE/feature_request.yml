@@ -1,0 +1,30 @@
+name: 功能建议 / Feature request
+description: 说说想要改进的操作和期望结果。 / Suggest an improvement to your workflow.
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交后内容会公开。** 请只用虚构示例和文字描述。不要附上录屏、截图、音频、文件名、路径、完整日志或个人及工作信息。
+
+        **This issue will be public.** Use fictional examples in plain text. Omit recordings, screenshots, audio, filenames, paths, full logs and personal or work information.
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景 / Use case
+      description: 哪一步不方便？ / Which step gets in your way?
+      placeholder: 例如，每次制作简短教程都要重新选一遍 GIF 画质。
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 期望的操作和结果 / Desired workflow and result
+      placeholder: 例如，希望下次导出 GIF 时能沿用上次的画质。
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: 现有替代办法（可选） / Current workaround (optional)
+      description: 现有做法还有什么不足？ / What is missing from your current approach?

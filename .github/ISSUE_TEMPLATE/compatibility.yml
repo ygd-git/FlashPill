@@ -1,0 +1,63 @@
+name: 录制与导出兼容性 / Recording and export compatibility
+description: 多屏采集、音画同步、编码、MP4 或 GIF 导出与播放。 / Displays, audio sync, codecs, MP4 or GIF export and playback.
+title: "[兼容性] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交后内容会公开。** 请只用虚构示例和文字描述。不要附上录屏、截图、音频、文件名、路径、完整日志或个人及工作信息。
+
+        **This issue will be public.** Use fictional examples in plain text. Omit recordings, screenshots, audio, filenames, paths, full logs and personal or work information.
+  - type: input
+    id: app-version
+    attributes:
+      label: FlashPill 版本 / FlashPill version
+      description: 如无法启动，请填下载的版本号或“不确定”。 / If the app won’t open, enter the downloaded version or “unknown”.
+      placeholder: "0.1.3"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS 版本 / macOS version
+      description: 只填系统版本号，不要提供设备名称或序列号。 / Version only, no device names or serial numbers.
+      placeholder: "15.5"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 出现问题的环节 / Affected stage
+      multiple: true
+      options:
+        - 屏幕采集与多显示器 / Capture and displays
+        - 系统声音或麦克风 / System audio or microphone
+        - 回放缓冲与保存 / Buffering and saving
+        - 裁剪与变速 / Cropping, trimming or speed changes
+        - MP4 导出或播放 / MP4 export or playback
+        - GIF 导出或播放 / GIF export or playback
+        - 其他或不确定 / Other or unknown
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: 相关设置（可选） / Relevant settings (optional)
+      description: 只写相关参数，如屏幕数量、分辨率、帧率、编码、声音开关或导出选项。 / Include only relevant settings such as display count, resolution, frame rate, codec, audio toggles or export options.
+      placeholder: 例如，双屏、1080p、30 fps、HEVC、系统声音开、麦克风关，裁剪后导出 MP4。
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤 / Steps to reproduce
+      description: 用虚构内容描述如何触发问题，无需提供素材。 / Describe the steps with fictional content. No media needed.
+      placeholder: 例如，在空白文档中滚动 15 秒，保存回放，再以 2 倍速导出 MP4。
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: 预期与实际结果 / Expected and actual results
+      description: 如有对比，请说明原片与导出文件的差异，或更换设置后是否恢复。 / Compare the original and export, or note any settings that resolve the issue.
+      placeholder: 例如，希望变速后音画同步。原片正常，导出后声音比画面晚约 1 秒。
+    validations:
+      required: true

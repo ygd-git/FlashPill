@@ -114,6 +114,14 @@ footer a{font-weight:600;color:var(--paper)}
 @media(max-width:390px){.brand{font-size:19px}.brand img{width:36px;height:36px}.lang svg,.install-link svg{display:none}.install-link{padding:7px 11px}nav{gap:13px}.trigger{font-size:15px}.trigger kbd{font-size:13px}.demo-note::before{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
 .download-dmg{display:inline-flex;align-items:center;gap:12px;margin:24px 0 12px;padding:12px 21px;background:var(--accent);color:var(--ink);border-radius:30px;font-weight:700}.download-dmg:hover{background:#ff957d}.release-meta{color:var(--muted);font-size:14px}.release-meta a{text-decoration:underline;text-underline-offset:4px}.release-meta a:hover{color:var(--accent)}footer{flex-wrap:wrap}
+.support{display:grid;grid-template-columns:1.15fr 1fr;gap:9%;margin-top:38px}
+.feedback-links{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 16px}
+.feedback-links a{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:9px 16px;border:1px solid #ffffff42;border-radius:28px;font-size:15px;font-weight:600;line-height:1.4}
+.feedback-links a::after{content:'↗';color:var(--accent)}
+.feedback-links a:hover{color:var(--accent);border-color:currentColor}
+@media(max-width:960px){.support-link{display:none}}
+@media(max-width:850px){.support{gap:6%}.support h3{font-size:19px}}
+@media(max-width:700px){.support{grid-template-columns:1fr;gap:36px;margin-top:30px}.feedback-links a{font-size:14px;padding-inline:13px}}
 </style>
 </head>
 <body id="top">
@@ -123,6 +131,7 @@ footer a{font-weight:600;color:var(--paper)}
     <a class="wide-link" href="#video" data-en="Watch film">宣传片</a>
     <a class="wide-link" href="#uses" data-en="Use cases">使用场景</a>
     <a class="wide-link" href="#privacy" data-en="Privacy">隐私</a>
+    <a class="support-link" href="#updates" data-en="Updates &amp; feedback">更新与反馈</a>
     <button type="button" class="lang" id="language" lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg><span>English</span></button>
     <a class="install-link" href="#install"><span data-en="Download">下载安装</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l10 10M4 13h9V4"/></svg></a>
   </nav>
@@ -260,8 +269,30 @@ open dist/FlashPill.app</code></pre>
       </li>
     </ol>
   </section>
+  <section class="wrap block" id="updates" aria-labelledby="updates-title">
+    <p class="eyebrow">04 / <span data-en="About FlashPill">关于闪回胶囊</span></p>
+    <h2 id="updates-title" data-en="Updates &amp; feedback">更新与反馈</h2>
+    <p class="copy" data-en="In-app updates and feedback are coming in v0.1.4. The current v0.1.3 download doesn’t include them.">应用内更新与反馈功能将从 v0.1.4 起提供，当前下载的 v0.1.3 尚不包含这些功能。</p>
+    <div class="support">
+      <article>
+        <h3 data-en="Check for updates from the menu bar">从菜单栏检查更新</h3>
+        <p class="copy" data-en="Check GitHub for the latest stable release and read what’s new. Skip this version or ask for a reminder in 24 hours. Automatic checks are off by default. If you opt in under Settings → About &amp; Feedback, FlashPill checks at most once every 24 hours.">点「检查更新」，查看 GitHub 最新稳定版和更新说明。你可以跳过此版本，或选择 24 小时后提醒。自动检查默认关闭。在「设置 → 关于与反馈」主动开启后，每 24 小时最多自动检查一次。</p>
+        <p class="copy" data-en="Click Download &amp; Verify to fetch the DMG and check its SHA-256 checksum. Save your replays, wait for exports to finish, then quit and follow the manual installation steps. A signing change may require screen recording and microphone access again.">只有点击「下载并校验」后，应用才会获取安装包并校验 SHA-256。校验通过后，先保存回放，等导出完成再退出，按提示手动安装。切换签名后，可能需要重新授予屏幕录制和麦克风权限。</p>
+      </article>
+      <article>
+        <h3 data-en="What happened during your replay?">回放时遇到了什么？</h3>
+        <p class="copy" data-en="Choose a GitHub form here or in About &amp; Feedback. You may need to sign in. FlashPill uploads nothing automatically. Your submission is public. Use a fictional example and omit recordings, screenshots, audio, file paths and private information.">在这里或应用的「关于与反馈」中选择 GitHub 表单，可能需要登录。应用不会自动上传任何数据。你填写并提交的内容会公开，请用虚构示例描述，不要附上录屏、截图、音频、文件路径或隐私信息。</p>
+        <div class="feedback-links">
+          <a href="https://github.com/ygd-git/FlashPill/issues/new?template=bug_report.yml" data-en="Report a bug">报告问题</a>
+          <a href="https://github.com/ygd-git/FlashPill/issues/new?template=feature_request.yml" data-en="Suggest a feature">功能建议</a>
+          <a href="https://github.com/ygd-git/FlashPill/issues/new?template=compatibility.yml" data-en="Recording &amp; export compatibility">录制与导出兼容性</a>
+        </div>
+        <p class="release-meta"><span data-en="Can’t open a form? ">表单打不开？</span><a href="https://github.com/ygd-git/FlashPill/issues" data-en="Browse GitHub Issues ↗">查看 GitHub Issues ↗</a></p>
+      </article>
+    </div>
+  </section>
 </main>
-<footer class="wrap"><span>FlashPill &nbsp; · &nbsp; v0.1.3 &nbsp; · &nbsp; MIT</span><a href="https://github.com/ygd-git/FlashPill">GitHub ↗</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
+<footer class="wrap"><span>FlashPill &nbsp; · &nbsp; v0.1.3 &nbsp; · &nbsp; MIT</span><a href="https://github.com/ygd-git/FlashPill">GitHub ↗</a><a href="#updates" data-en="Updates &amp; feedback">更新与反馈</a><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
 <script>
 'use strict';
 const language = document.getElementById('language');

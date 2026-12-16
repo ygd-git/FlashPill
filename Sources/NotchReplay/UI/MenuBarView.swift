@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuBarView: View {
     @ObservedObject var coordinator: AppCoordinator
     let openSettings: () -> Void
+    let checkUpdates: () -> Void
     let onEditClip: (SavedClip) -> Void
     let quitApp: () -> Void
 
@@ -168,6 +169,11 @@ struct MenuBarView: View {
                 }
                 .buttonStyle(.plain)
                 .font(.system(size: 12))
+
+                Button("检查更新…", action: checkUpdates)
+                    .buttonStyle(.plain)
+                    .font(.system(size: 12))
+                    .help("从 GitHub 查询最新正式版")
 
                 Spacer()
 

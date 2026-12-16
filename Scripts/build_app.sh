@@ -76,6 +76,8 @@ case "${FLASHPILL_SIGNING:-auto}" in
 esac
 
 if [[ -n "${SIGN_IDENTITY}" ]]; then
+  # A local build should not silently switch users to the ad hoc update channel.
+  /usr/libexec/PlistBuddy -c 'Add :FlashPillLocalBuild bool true' "${CONTENTS_DIR}/Info.plist"
   echo "==> Signing with identity: ${SIGN_IDENTITY}"
   codesign --force --options runtime --entitlements "${ROOT_DIR}/Resources/NotchReplay.entitlements" --sign "${SIGN_IDENTITY}" --identifier "${BUNDLE_ID}" "${APP_BUNDLE}"
 else

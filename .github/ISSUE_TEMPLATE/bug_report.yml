@@ -1,0 +1,49 @@
+name: 报告问题 / Bug report
+description: 安装、悬浮胶囊、快捷键、更新等异常。 / Problems with installation, the pill, shortcuts or updates.
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **提交后内容会公开。** 请只用虚构示例和文字描述。不要附上录屏、截图、音频、文件名、路径、完整日志或个人及工作信息。
+
+        **This issue will be public.** Use fictional examples in plain text. Omit recordings, screenshots, audio, filenames, paths, full logs and personal or work information.
+  - type: input
+    id: app-version
+    attributes:
+      label: FlashPill 版本 / FlashPill version
+      description: 如无法启动，请填下载的版本号或“不确定”。 / If the app won’t open, enter the downloaded version or “unknown”.
+      placeholder: "0.1.3"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS 版本 / macOS version
+      description: 只填系统版本号，不要提供设备名称或序列号。 / Version only, no device names or serial numbers.
+      placeholder: "15.5"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 如果只出现过一次，请写下当时的操作。 / If it happened just once, describe what you did.
+      placeholder: |
+        1. 在设置中调整快捷键默认保存时长至 15 秒。
+        2. 等待缓冲超过 30 秒，按 ⌃⌥R。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果 / Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果 / Actual result
+      description: 请概述现象和出现频率。 / Summarize the behavior and how often it happens.
+    validations:
+      required: true

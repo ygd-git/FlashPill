@@ -20,6 +20,16 @@ Think of a camera’s pre-record mode, but for your Mac. FlashPill runs in the m
 
 **Already have the DMG?** The community build targets Apple Silicon Macs running macOS 14+. Verify the source and SHA-256 first, then open the image and drag `FlashPill.app` to Applications. It is ad hoc signed, not notarized by Apple. macOS may block it. You can instead review the source and build locally.
 
+## Updates and feedback
+
+**In-app updates and feedback are coming in 0.1.4.** The download above is 0.1.3. Check [GitHub Releases](https://github.com/ygd-git/FlashPill/releases) for published versions when upgrading from that build.
+
+- **Check for updates.** Choose **检查更新** in the menu bar to see the latest stable GitHub release and its release notes. Skip that version or choose **稍后提醒** for a reminder in 24 hours (at next launch if the app is closed). Manual checks still show skipped versions. Automatic checks are off by default. If you opt in, FlashPill checks at most once every 24 hours while running. Change this in **设置 → 关于与反馈** (Settings → About & Feedback).
+- **Install manually.** Checking never downloads an installer. When you click **下载并校验** (Download & Verify), FlashPill fetches the DMG and checksum file from GitHub, verifies SHA-256 and guides you through manual installation if the checksum matches. **Save any replays you want to keep and wait for exports to finish before quitting the old app.** Quitting clears the buffer. Switching signatures, for example from a locally signed build to a community build, may prompt macOS to request Screen Recording and Microphone access again.
+- **Give public feedback.** Choose a form under **关于与反馈** (About & Feedback) or below. Your browser opens GitHub, which may require sign-in. FlashPill uploads nothing automatically. What you submit is public. Use fictional examples and omit recordings, screenshots, audio, file paths, full logs and other private information.
+
+[Report a bug](https://github.com/ygd-git/FlashPill/issues/new?template=bug_report.yml) · [Suggest a feature](https://github.com/ygd-git/FlashPill/issues/new?template=feature_request.yml) · [Recording and export compatibility](https://github.com/ygd-git/FlashPill/issues/new?template=compatibility.yml) · [Form unavailable? Browse Issues](https://github.com/ygd-git/FlashPill/issues)
+
 ## Run from source
 
 You’ll need macOS 14 or later and an Xcode toolchain with the macOS SDK and Swift 5.10 or later. FlashPill uses Apple frameworks with no third-party Swift packages.
@@ -60,6 +70,7 @@ At save time, FlashPill mixes available audio using the current levels into **on
 
 - **The shortcut saves footage; it doesn’t start recording.** With permission, FlashPill begins buffering the screen and pointer at launch. Notifications, chats and sensitive windows may be visible. Pause from the menu bar before handling private information. Pausing, locking, sleeping or quitting clears unsaved replays without deleting saved files.
 - **Local processing.** FlashPill doesn’t continuously write a recording file or upload your clips. Synced folders and clipboard managers may retain copies. Disable automatic copying in **设置 → 界面与行为**. [Read about permissions, storage and cleanup](PRIVACY.md#english).
+- **Network access.** Capture, editing and export work offline. FlashPill contacts GitHub and its download services only for manual checks, automatic checks you opt into or downloads you request. It sends no recordings, audio or usage analytics. Feedback links open GitHub separately in your browser.
 - **Start with the defaults.** The **应用流畅预设** preset uses 15 fps, a 1080p cap, HEVC, 2.5 Mbps and a 128 MB video buffer budget. You can also choose 30/60 fps or H.264. Direct saves reuse encoded video frames. Actual clip length depends on the footage available, bitrate, memory budget and keyframe positions.
 - **128 MB is not a process memory limit.** Audio buffering, capture, editing and exports use additional memory. With both audio sources on, raw PCM takes about 17 MB per minute, excluding overhead.
 
@@ -67,7 +78,7 @@ Under **设置 → 界面与行为**, choose idle opacity (10%–100%). The pill
 
 ## Test and package
 
-The packaging target is `dist/FlashPill-0.1.3.dmg`. Packaging rebuilds and replaces `dist/FlashPill.app`, so save any needed footage and quit that build first.
+The packaging target is `dist/FlashPill-<version>.dmg`, using the version in `Resources/Info.plist`. Packaging rebuilds and replaces `dist/FlashPill.app`, so save any needed footage and quit that build first.
 
 ```bash
 swift test -j 2

@@ -8,6 +8,7 @@ import SwiftUI
 final class FlashPillAppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var statusItem: NSStatusItem?
     private var popover: NSPopover?
+    private let updates = UpdateCenter()
     private var settingsWindow: NSWindow?
     private var editorController = ClipEditorWindowController()
     private var notchController: NotchPanelController?
@@ -57,6 +58,7 @@ final class FlashPillAppDelegate: NSObject, NSApplicationDelegate, NSPopoverDele
         }
 
         coordinator.startApp()
+        updates.start()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -83,6 +85,10 @@ final class FlashPillAppDelegate: NSObject, NSApplicationDelegate, NSPopoverDele
             rootView: MenuBarView(
                 coordinator: coordinator,
                 openSettings: { [weak self] in self?.openSettingsWindow() },
+                checkUpdates: { [weak self] in
+                    self?.popover?.performClose(nil)
+                    self?.updates.check()
+                },
                 onEditClip: { [weak self] clip in self?.openEditorWindow(for: clip) },
                 quitApp: { NSApp.terminate(nil) }
             )
@@ -138,7 +144,7 @@ final class FlashPillAppDelegate: NSObject, NSApplicationDelegate, NSPopoverDele
         }
 
         let hosting = NSHostingController(
-            rootView: SettingsView(settings: coordinator.settings, coordinator: coordinator) { [weak self] in
+            rootView: SettingsView(settings: coordinator.settings, coordinator: coordinator, updates: updates) { [weak self] in
                 self?.notchController?.resetPosition()
             }
         )

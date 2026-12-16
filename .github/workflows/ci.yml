@@ -33,6 +33,7 @@ jobs:
             exit 1
           fi
           [[ "$(uname -m)" == arm64 ]]
+          [[ -s ".github/release-notes/$GITHUB_REF_NAME.md" ]]
 
       - name: Test
         run: swift test -j 2
@@ -63,10 +64,11 @@ jobs:
               sys.exit("Expected only the audio-input entitlement")'
           mkdir release
           cp "dist/$dmg" release/
+          cp ".github/release-notes/$GITHUB_REF_NAME.md" release/notes.md
           cd release
           shasum -a 256 "$dmg" > "$dmg.sha256"
 
-      - name: Transfer only the verified DMG and checksum
+      - name: Transfer the verified DMG, checksum and release notes
         if: startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -100,7 +102,7 @@ jobs:
           tag=$GITHUB_REF_NAME
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           dmg="FlashPill-${tag#v}.dmg"
-          [[ -s "$dmg" && -s "$dmg.sha256" ]]
+          [[ -s "$dmg" && -s "$dmg.sha256" && -s notes.md ]]
           sha256sum "$dmg" | cmp - "$dmg.sha256"
           # The list endpoint includes drafts for a writer; fail closed on API errors.
           tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
@@ -111,4 +113,4 @@ jobs:
           gh release create "$tag" "$dmg" "$dmg.sha256" \
             --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
             --title "FlashPill 闪回胶囊 $tag" \
-            --notes 'macOS 14+ · Apple Silicon (arm64) · 临时签名（ad hoc），未经 Apple 公证。请先核对随附的 SHA-256 校验文件。'
+            --notes-file notes.md
