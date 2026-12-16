@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/icon.png" width="104" alt="FlashPill icon"></p>
 <h1 align="center">FlashPill 闪回胶囊</h1>
 <p align="center"><strong>Let it happen. Then decide what to keep.</strong></p>
-<p align="center">Native macOS 14+ · 0.1.3 · Simplified Chinese UI · <a href="README.md">简体中文</a> · <a href="PRIVACY.md#english">Privacy</a> · <a href="LICENSE">MIT</a></p>
-<p align="center"><a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg"><strong>Download DMG · Apple Silicon</strong></a> · <a href="https://ygd-git.github.io/FlashPill/">Website</a> · <a href="https://github.com/ygd-git/FlashPill/releases/tag/v0.1.3">Release notes</a> · <a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg.sha256">SHA-256</a></p>
+<p align="center">Native macOS 14+ · 0.1.4 · Simplified Chinese UI · <a href="README.md">简体中文</a> · <a href="PRIVACY.md#english">Privacy</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.4/FlashPill-0.1.4.dmg"><strong>Download DMG · Apple Silicon</strong></a> · <a href="https://ygd-git.github.io/FlashPill/">Website</a> · <a href="https://github.com/ygd-git/FlashPill/releases/tag/v0.1.4">Release notes</a> · <a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.4/FlashPill-0.1.4.dmg.sha256">SHA-256</a></p>
 
 Think of a camera’s pre-record mode, but for your Mac. FlashPill runs in the menu bar and keeps a rolling window of recent screen activity in memory. When something worth keeping happens, press **⌃⌥R (Control + Option + R)** to save it as an MP4. By default, FlashPill buffers 60 seconds and saves the last 30.
 
@@ -22,7 +22,7 @@ Think of a camera’s pre-record mode, but for your Mac. FlashPill runs in the m
 
 ## Updates and feedback
 
-**In-app updates and feedback are coming in 0.1.4.** The download above is 0.1.3. Check [GitHub Releases](https://github.com/ygd-git/FlashPill/releases) for published versions when upgrading from that build.
+**One manual upgrade is required.** If you’re using 0.1.3 or earlier, install 0.1.4 from the link above. You can then check for future releases in the app.
 
 - **Check for updates.** Choose **检查更新** in the menu bar to see the latest stable GitHub release and its release notes. Skip that version or choose **稍后提醒** for a reminder in 24 hours (at next launch if the app is closed). Manual checks still show skipped versions. Automatic checks are off by default. If you opt in, FlashPill checks at most once every 24 hours while running. Change this in **设置 → 关于与反馈** (Settings → About & Feedback).
 - **Install manually.** Checking never downloads an installer. When you click **下载并校验** (Download & Verify), FlashPill fetches the DMG and checksum file from GitHub, verifies SHA-256 and guides you through manual installation if the checksum matches. **Save any replays you want to keep and wait for exports to finish before quitting the old app.** Quitting clears the buffer. Switching signatures, for example from a locally signed build to a community build, may prompt macOS to request Screen Recording and Microphone access again.

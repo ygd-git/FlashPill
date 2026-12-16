@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/icon.png" width="104" alt="FlashPill 图标"></p>
 <h1 align="center">FlashPill 闪回胶囊</h1>
 <p align="center"><strong>先发生，再决定要不要记录。</strong></p>
-<p align="center">原生 macOS 14+ · 0.1.3 · 简体中文界面 · <a href="README.en.md">English</a> · <a href="PRIVACY.md">隐私说明</a> · <a href="LICENSE">MIT</a></p>
-<p align="center"><a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg"><strong>下载 DMG · Apple Silicon</strong></a> · <a href="https://ygd-git.github.io/FlashPill/">官网</a> · <a href="https://github.com/ygd-git/FlashPill/releases/tag/v0.1.3">版本说明</a> · <a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.3/FlashPill-0.1.3.dmg.sha256">SHA-256</a></p>
+<p align="center">原生 macOS 14+ · 0.1.4 · 简体中文界面 · <a href="README.en.md">English</a> · <a href="PRIVACY.md">隐私说明</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.4/FlashPill-0.1.4.dmg"><strong>下载 DMG · Apple Silicon</strong></a> · <a href="https://ygd-git.github.io/FlashPill/">官网</a> · <a href="https://github.com/ygd-git/FlashPill/releases/tag/v0.1.4">版本说明</a> · <a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.4/FlashPill-0.1.4.dmg.sha256">SHA-256</a></p>
 
 像相机的预录功能一样，FlashPill 在菜单栏运行，持续把最近一段屏幕画面留在内存里。遇到值得留下的瞬间，按 **⌃⌥R（Control + Option + R）**，把刚才的操作保存成 MP4。默认缓冲 60 秒，按一次保存最近 30 秒。
 
@@ -22,7 +22,7 @@
 
 ## 更新与反馈
 
-**应用内更新和反馈入口将从 0.1.4 起提供。** 上方下载的是 0.1.3，升级时请先从 [GitHub Releases](https://github.com/ygd-git/FlashPill/releases) 查看已发布的版本。
+**首次升级需手动安装。** 如果你正在使用 0.1.3 或更早版本，请先下载上方的 0.1.4 安装包，之后就可以在应用内检查更新。
 
 - **检查更新。** 在菜单栏选择「检查更新」，查看 GitHub 最新稳定版和更新说明。可以跳过此版本，或选择「稍后提醒」（24 小时后，届时未运行则在下次启动时提醒）。手动检查仍会显示跳过的版本。自动检查默认关闭，只有在你明确同意后才会开启，运行期间每 24 小时最多自动检查一次。可在「设置 → 关于与反馈」更改此选项。
 - **手动安装。** 检查不会自动下载安装包。点击「下载并校验」后，应用从 GitHub 获取 DMG 和校验文件。SHA-256 校验通过后，按提示手动安装。**先保存要保留的回放，等导出完成再退出旧版**，否则未保存的缓冲会丢失。切换签名（例如从本机签名版换到社区版）后，macOS 可能要求重新授予屏幕录制和麦克风权限。

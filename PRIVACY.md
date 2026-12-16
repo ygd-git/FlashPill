@@ -1,6 +1,6 @@
 # FlashPill 闪回胶囊 · 隐私说明
 
-适用于 0.1.3，含 0.1.4 新功能说明 · [返回 README](README.md) · [English](#english)
+适用于 0.1.4 · [返回 README](README.md) · [English](#english)
 
 **按 ⌃⌥R 的时候，画面已经在缓冲了。** 获得屏幕录制权限后，FlashPill 启动时会自动开始采集。处理密码、客户资料或私人消息前，请从菜单栏选择「暂停」，确认显示「已暂停」。隐藏悬浮条不会暂停录制。
 
@@ -28,7 +28,7 @@ FlashPill 在本机处理回放，不主动上传音画或发送使用分析数�
 
 ## 什么时候会联网？
 
-录制、剪辑和导出无需联网。以下应用内更新与反馈功能将从 0.1.4 起提供，不包含在已发布的 0.1.3 中。
+录制、剪辑和导出无需联网。从 0.1.4 起，以下更新与反馈功能涉及网络访问。
 
 - **检查更新。** 只有你手动检查，或明确同意开启自动检查后，应用才会向 GitHub 查询 FlashPill 最新稳定版和更新说明。自动检查默认关闭，开启后每 24 小时最多自动检查一次。可以跳过此版本，或选择 24 小时后提醒。「稍后提醒」不会开启自动检查。自动检查偏好、检查时间和跳过或稍后提醒的选择保存在本机。
 - **下载与安装。** 检查不会自动下载或安装。只有你点击「下载并校验」后，应用才会从 GitHub 及其下载服务获取 DMG 和校验文件。SHA-256 校验通过后，按提示手动安装。退出会清空缓冲，请先保存回放，等导出完成再退出。切换签名后，macOS 可能要求重新授予屏幕录制和麦克风权限。
@@ -44,7 +44,7 @@ GitHub 及其下载服务可收到 IP 地址、请求资源和请求头等常规
 
 ## English
 
-**FlashPill privacy notice · 0.1.3 and 0.1.4 preview** · [Back to README](README.en.md)
+**FlashPill privacy notice · 0.1.4** · [Back to README](README.en.md)
 
 **By the time you press ⌃⌥R, capture is already running.** With Screen Recording permission, FlashPill starts buffering at launch. Before handling passwords, client data or private messages, select **暂停** (Pause) in the menu bar and check for **已暂停** (Paused). Hiding the pill does not pause capture.
 
@@ -72,7 +72,7 @@ FlashPill processes replays locally. It doesn’t upload recordings or send usag
 
 ### When does FlashPill go online?
 
-Capture, editing and export work offline. The following in-app update and feedback features are planned for 0.1.4 and are not part of the published 0.1.3 build.
+Capture, editing and export work offline. Starting with 0.1.4, updates and feedback use the network as described below.
 
 - **Update checks.** FlashPill asks GitHub for the latest stable release and its release notes only when you check manually or explicitly opt into automatic checks. Automatic checks are off by default and run at most once every 24 hours when enabled. You can skip a version or ask for a reminder in 24 hours. Setting a reminder does not enable automatic checks. FlashPill keeps your preference, check time and skip or reminder choices locally.
 - **Download and installation.** Checking does not download or install an update. Only when you click Download & Verify does FlashPill fetch the DMG and checksum file from GitHub and its download services. After SHA-256 verification succeeds, follow the steps to install manually. Quitting clears the buffer, so save your replays and wait for exports to finish before quitting. A signing change may cause macOS to request Screen Recording and Microphone access again.
