@@ -5,6 +5,7 @@ import SwiftUI
 
 @MainActor
 final class NotchUIState: ObservableObject {
+    @Published var dropTarget = false
     @Published var isExpanded = false
     @Published var isIdle = false
     @Published var idleOpacity = HUDIdle.defaultOpacity
@@ -40,7 +41,23 @@ private final class PillGrip: NSView {
 
 private final class HoverTrackingView: NSView {
     var onHoverChanged: ((Bool) -> Void)?
+    var onDropMovie: ((URL) -> Void)?
+    var onTarget: ((Bool) -> Void)?
     private var trackingArea: NSTrackingArea?
+
+    override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        guard sender.draggingSourceOperationMask.contains(.copy), MoviePasteboard.single(sender.draggingPasteboard) != nil else { return [] }
+        onTarget?(true)
+        return .copy
+    }
+    override func draggingExited(_ sender: NSDraggingInfo?) { onTarget?(false) }
+    override func draggingEnded(_ sender: NSDraggingInfo) { onTarget?(false) }
+    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        onTarget?(false)
+        guard let url = MoviePasteboard.single(sender.draggingPasteboard) else { return false }
+        onDropMovie?(url)
+        return true
+    }
 
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
@@ -71,6 +88,7 @@ final class NotchPanelController {
     private var dragging = false
 
     init(coordinator: AppCoordinator, onOpenSettings: @escaping () -> Void,
+         onDropMovie: @escaping (URL) -> Void,
          onEditClip: @escaping (SavedClip) -> Void) {
         self.coordinator = coordinator
         if let data = UserDefaults.standard.data(forKey: Self.placementKey) {
@@ -103,7 +121,17 @@ final class NotchPanelController {
         host.frame = container.bounds
         host.autoresizingMask = [.width, .height]
         container.addSubview(host)
-        grip.toolTip = "按住拖动悬浮条 · 点击展开"
+        container.registerForDraggedTypes([.fileURL])
+        container.onTarget = { [weak self] active in
+            guard let self else { return }
+            self.uiState.dropTarget = active
+            if active { self.hoverWork?.cancel(); self.wake() } else { self.scheduleIdle() }
+        }
+        container.onDropMovie = { [weak self] url in
+            self?.collapse()
+            DispatchQueue.main.async { onDropMovie(url) }
+        }
+        grip.toolTip = "拖入视频压缩 · 按住拖动悬浮条 · 点击展开"
         grip.onPointer = { [weak self] type, point in self?.handlePointer(type, at: point) }
         container.addSubview(grip)
         container.onHoverChanged = { [weak self] inside in self?.hover(inside) }
@@ -179,7 +207,7 @@ final class NotchPanelController {
         isPointerInside = inside
         if inside { wake() } else { scheduleIdle() }
         hoverWork?.cancel()
-        guard press == nil else { return }
+        guard press == nil, !uiState.dropTarget else { return }
         let work = DispatchWorkItem { [weak self] in
             guard let self, self.press == nil, self.isPointerInside == inside,
                   self.panel.isVisible, inside || !self.hasToast else { return }

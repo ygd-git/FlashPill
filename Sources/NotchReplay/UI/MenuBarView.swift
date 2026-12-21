@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuBarView: View {
     @ObservedObject var coordinator: AppCoordinator
     let openSettings: () -> Void
+    let compress: (URL?) -> Void
     let checkUpdates: () -> Void
     let onEditClip: (SavedClip) -> Void
     let quitApp: () -> Void
@@ -82,6 +83,17 @@ struct MenuBarView: View {
 
             Divider()
 
+            Button { compress(nil) } label: {
+                HStack {
+                    Label("压缩视频…", systemImage: "arrow.down.right.and.arrow.up.left").font(.system(size: 12, weight: .medium))
+                    Spacer()
+                    Text("也可拖到胶囊").font(.caption).foregroundStyle(.secondary)
+                    Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary)
+                }.contentShape(Rectangle())
+            }.buttonStyle(.plain)
+
+            Divider()
+
             // Recent Clips
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
@@ -127,6 +139,9 @@ struct MenuBarView: View {
                             Spacer()
 
                             if clip.url.pathExtension.lowercased() != "gif" {
+                                Button { compress(clip.url) } label: {
+                                    Image(systemName: "arrow.down.right.and.arrow.up.left").font(.system(size: 11))
+                                }.buttonStyle(.borderless).help("压缩此视频")
                                 Button {
                                     onEditClip(clip)
                                 } label: {

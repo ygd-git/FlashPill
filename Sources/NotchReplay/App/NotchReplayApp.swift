@@ -10,6 +10,8 @@ final class FlashPillAppDelegate: NSObject, NSApplicationDelegate, NSPopoverDele
     private var popover: NSPopover?
     private let updates = UpdateCenter()
     private var settingsWindow: NSWindow?
+    private let compression = CompressionWindow()
+    private var pendingMovie: URL?
     private var editorController = ClipEditorWindowController()
     private var notchController: NotchPanelController?
     private var coordinator: AppCoordinator!
@@ -27,12 +29,14 @@ final class FlashPillAppDelegate: NSObject, NSApplicationDelegate, NSPopoverDele
         let settings = SettingsStore()
         let coordinator = AppCoordinator(settings: settings)
         self.coordinator = coordinator
+        NSApp.servicesProvider = self
 
         let notch = NotchPanelController(
             coordinator: coordinator,
             onOpenSettings: { [weak self] in
                 self?.openSettingsWindow()
             },
+            onDropMovie: { [weak self] url in self?.openCompression(url) },
             onEditClip: { [weak self] clip in
                 self?.openEditorWindow(for: clip)
             }
@@ -59,6 +63,71 @@ final class FlashPillAppDelegate: NSObject, NSApplicationDelegate, NSPopoverDele
 
         coordinator.startApp()
         updates.start()
+        if let pendingMovie { self.pendingMovie = nil; openCompression(pendingMovie) }
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard let url = MovieSelection.single(urls) else {
+            let alert = NSAlert()
+            alert.messageText = "一次请选择一个本地视频。"
+            alert.runModal()
+            return
+        }
+        if coordinator == nil { pendingMovie = url } else { openCompression(url) }
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        compression.shouldTerminate()
+    }
+
+    @objc(configureCompression:userData:error:)
+    func configureCompression(_ board: NSPasteboard, userData: String?,
+                              error: AutoreleasingUnsafeMutablePointer<NSString?>?) {
+        handleService(board, mode: .configure, error: error)
+    }
+
+    @objc(quickCompress:userData:error:)
+    func quickCompress(_ board: NSPasteboard, userData: String?,
+                       error: AutoreleasingUnsafeMutablePointer<NSString?>?) {
+        handleService(board, mode: .quick, error: error)
+    }
+
+    private func handleService(_ board: NSPasteboard, mode: CompressionWindow.Mode,
+                               error: AutoreleasingUnsafeMutablePointer<NSString?>?) {
+        guard let url = MoviePasteboard.single(board) else {
+            error?.pointee = "请在访达中只选择一个 MP4、MOV 或 M4V 视频。"
+            return
+        }
+        guard compression.canReceiveService else {
+            error?.pointee = "闪回胶囊正在处理其他视频或选择文件，请稍后重试。"
+            return
+        }
+        // Copy the URL synchronously; Finder owns the service pasteboard until this method returns.
+        if mode == .quick {
+            // Service delivery can briefly activate an accessory app; drop focus right back.
+            for delay in [0.05, 0.3] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                    if NSApp.isActive { NSApp.deactivate() }
+                }
+            }
+            compression.compressInBackground(url) { [weak self] clip in
+                guard let self else { return }
+                coordinator.registerCompressedClip(clip)
+                if coordinator.settings.showNotchHUD { coordinator.notifyCompressionFinished(clip) }
+                else { openCompression(clip.url, mode: .configure) }
+            } failed: { [weak self] message in
+                self?.coordinator.notifyCompressionFailed(message)
+            }
+        } else {
+            openCompression(url, mode: mode)
+        }
+    }
+
+    private func openCompression(_ url: URL?, mode: CompressionWindow.Mode = .standard) {
+        popover?.performClose(nil)
+        compression.show(url, folder: coordinator.settings.saveDirectoryURL, mode: mode) { [weak self] clip in
+            self?.coordinator.registerCompressedClip(clip)
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -85,6 +154,7 @@ final class FlashPillAppDelegate: NSObject, NSApplicationDelegate, NSPopoverDele
             rootView: MenuBarView(
                 coordinator: coordinator,
                 openSettings: { [weak self] in self?.openSettingsWindow() },
+                compress: { [weak self] url in self?.openCompression(url) },
                 checkUpdates: { [weak self] in
                     self?.popover?.performClose(nil)
                     self?.updates.check()

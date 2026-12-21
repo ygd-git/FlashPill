@@ -71,7 +71,14 @@ struct NotchHUDView: View {
             }
         }
         .background(pillShape.fill(Color(red: 0.05, green: 0.05, blue: 0.06)).opacity(pillOpacity))
-        .overlay(pillShape.stroke(Color.white.opacity(0.15), lineWidth: 0.75).opacity(pillOpacity))
+        .overlay(pillShape.stroke(uiState.dropTarget ? accentRed : Color.white.opacity(0.15),
+                                  lineWidth: uiState.dropTarget ? 3 : 0.75).opacity(pillOpacity))
+        .overlay {
+            if uiState.dropTarget && !uiState.hasHardwareNotch {
+                Text("松开压缩").font(.system(size: 11, weight: .bold)).foregroundStyle(.white)
+                    .padding(.horizontal, 5).background(Color(white: 0.055))
+            }
+        }
     }
 
     // MARK: - Expanded card, attached to the inward-facing edge of the pill

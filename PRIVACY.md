@@ -22,6 +22,8 @@
 - **偏好设置。** 本机保存缓冲和画质选项、保存路径、音频开关与音量、所选麦克风标识和悬浮条位置等。更名后仍使用 `com.notchreplay.app`，部分偏好键保留旧名。若启用登录启动，macOS 可在登录时启动应用。
 - **剪贴板。** 默认将保存或剪辑导出的文件引用写入系统剪贴板，替换原有内容。可在「设置 → 界面与行为」关闭自动复制。关闭不会撤回已经复制的内容，剪贴板管理器也可能留存记录。
 
+从 0.1.5 源码版起，压缩功能只读取你选择或拖入的视频，在目标目录写入临时文件并另存 MP4，不覆盖原片。正常取消或失败会清理临时文件。压缩结果不会自动复制到剪贴板。保存在回放目录中的成片会出现在最近保存列表中。
+
 ## 文件会发到哪里？
 
 FlashPill 在本机处理回放，不主动上传音画或发送使用分析数据。如果选用云同步目录、共享目录或网络卷，文件可能由其他服务同步或供他人访问。粘贴、上传或分享后，接收方如何保留文件取决于相应应用和服务。
@@ -65,6 +67,8 @@ Audio switches persist locally. **A level of 0% affects the mix, not capture.** 
 - **Saved files.** MP4 saves, edits and GIF exports use temporary files in the output folder. Clearing the buffer doesn’t delete saved files. A custom folder takes precedence. Otherwise, FlashPill reuses `~/Movies/NotchReplay` if it exists and defaults to `~/Movies/FlashPill` on a fresh setup. At launch, it reads MP4 and GIF filenames, sizes and creation dates in the save folder to show recent clips. This list may include files placed there by other apps.
 - **Preferences.** Local settings include buffer and quality options, the output path, audio switches and levels, the selected microphone identifier and the pill’s position. The bundle ID remains `com.notchreplay.app`, and some preference keys retain the old name. If you enable launch at login, macOS can start the app when you sign in.
 - **Clipboard.** By default, saving or exporting an edit replaces the system clipboard contents with a file reference. Disable automatic copying in **设置 → 界面与行为**. This won’t remove previous clipboard contents or history retained by clipboard managers.
+
+Starting with the 0.1.5 source build, compression reads the video you select or drop and writes a temporary file and a separate MP4 in the destination folder. Originals are not overwritten. Normal cancellation or failure removes temporary output. Compression does not automatically copy files to the clipboard. Outputs saved in the replay folder appear in recent clips.
 
 ### Where do files go?
 

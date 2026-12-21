@@ -4,12 +4,12 @@
 
 ## 1. 本地预检
 
-在 Apple Silicon Mac 上使用 Xcode 16+ 运行全套测试（包含 Swift Testing）。核对 `Resources/Info.plist` 的 `CFBundleShortVersionString`（本版 `0.1.4`）与 `CFBundleVersion`（构建号，更新时递增）。保留兼容标识 `com.notchreplay.app`。
+在 Apple Silicon Mac 上使用 Xcode 16+ 运行全套测试（包含 Swift Testing）。核对 `Resources/Info.plist` 的 `CFBundleShortVersionString`（本版 `0.1.5`）与 `CFBundleVersion`（构建号，更新时递增）。保留兼容标识 `com.notchreplay.app`。
 
 ```bash
 swift test -j 2
 FLASHPILL_SIGNING=adhoc ./Scripts/package_dmg.sh
-hdiutil verify dist/FlashPill-0.1.4.dmg
+hdiutil verify dist/FlashPill-0.1.5.dmg
 codesign --verify --deep --strict dist/FlashPill.app
 codesign -dv --verbose=4 dist/FlashPill.app 2>&1 | grep -Fx 'Signature=adhoc'
 codesign -d --entitlements - --xml dist/FlashPill.app
@@ -21,15 +21,15 @@ codesign -d --entitlements - --xml dist/FlashPill.app
 
 ## 2. 从标签到草稿
 
-先准备非空的 `.github/release-notes/vX.Y.Z.md`（本版 `v0.1.4.md`），更新说明放在 `## 安装 · macOS` 前。CI 把正文作为文件交给创建草稿的任务，不执行其中内容。
+先准备非空的 `.github/release-notes/vX.Y.Z.md`（本版 `v0.1.5.md`），更新说明放在 `## 安装 · macOS` 前。CI 把正文作为文件交给创建草稿的任务，不执行其中内容。
 
-先限制 `v*` 标签的创建、移动和删除权限，只允许受信任的维护者操作。PR 和推送到 `main` 会在 macOS 上运行测试。确认目标提交已经审查、测试通过，且版本标签、草稿和正式版本均未占用后，才为该提交创建并推送单个标签（例如 `v0.1.4`）。不要移动或重用已发布的标签。
+先限制 `v*` 标签的创建、移动和删除权限，只允许受信任的维护者操作。PR 和推送到 `main` 会在 macOS 上运行测试。确认目标提交已经审查、测试通过，且版本标签、草稿和正式版本均未占用后，才为该提交创建并推送单个标签（例如 `v0.1.5`）。不要移动或重用已发布的标签。
 
 [CI](.github/workflows/ci.yml) 要求标签为 `vX.Y.Z` 且与 Info.plist 版本完全一致。只读任务运行测试、打包，挂载 DMG 核验版本、标识、arm64、临时签名和麦克风 entitlement，生成 SHA-256。独立任务仅获 `contents: write`，不检出源码，复核校验值并创建草稿。已有同标签草稿或正式版本时停止；上传中断时先人工检查草稿，不自动覆盖附件。
 
 ## 3. 人工发布
 
-从草稿下载 `FlashPill-0.1.4.dmg` 和 `FlashPill-0.1.4.dmg.sha256` 到同一目录，执行 `shasum -a 256 -c FlashPill-0.1.4.dmg.sha256`，确认输出 `OK`。校验值用于检查完整性，不能证明开发者身份。复测下载的安装包，核对自动带入的更新说明、macOS 14+ / Apple Silicon 要求、临时签名与未公证提示。取得发布确认后，在 GitHub Releases 中人工点击 **Publish release**。
+从草稿下载 `FlashPill-0.1.5.dmg` 和 `FlashPill-0.1.5.dmg.sha256` 到同一目录，执行 `shasum -a 256 -c FlashPill-0.1.5.dmg.sha256`，确认输出 `OK`。校验值用于检查完整性，不能证明开发者身份。复测下载的安装包，核对自动带入的更新说明、macOS 14+ / Apple Silicon 要求、临时签名与未公证提示。取得发布确认后，在 GitHub Releases 中人工点击 **Publish release**。
 
 ## 4. GitHub Pages（单独启用）
 

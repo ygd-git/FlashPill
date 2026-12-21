@@ -404,6 +404,21 @@ final class AppCoordinator: ObservableObject {
         pasteboard.writeObjects([clip.url as NSURL])
     }
 
+    func notifyCompressionFinished(_ clip: SavedClip) {
+        showSavedToast(clip)
+    }
+
+    func notifyCompressionFailed(_ message: String) {
+        showTemporaryMessage(message)
+    }
+
+    func registerCompressedClip(_ clip: SavedClip) {
+        // External files in a user-selected folder stay out of replay history and the clipboard.
+        guard clip.url.deletingLastPathComponent().standardizedFileURL == settings.saveDirectoryURL.standardizedFileURL else { return }
+        recentClips.insert(clip, at: 0)
+        recentClips = Array(recentClips.prefix(12))
+    }
+
     func registerEditedClip(_ clip: SavedClip, overwroteOriginal: Bool) {
         if overwroteOriginal {
             recentClips.removeAll { $0.url == clip.url }

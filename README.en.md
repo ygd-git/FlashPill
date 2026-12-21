@@ -66,6 +66,16 @@ At save time, FlashPill mixes available audio using the current levels into **on
 
 </details>
 
+## Compress camera videos (0.1.5 source build)
+
+Drop one locally decodable MP4, MOV or M4V onto the pill, choose **压缩视频** from the menu bar or use the compression action on a recent clip.
+
+Finder also offers two Services on a right-click: **闪回胶囊 · 压缩视频…** opens the window, and **闪回胶囊 · 一键压缩** runs the balanced preset in the background without a window or focus change and reports the result through the pill. Both write next to the original file. If the items are missing after installation, log out and back in, or open System Settings → Keyboard → Keyboard Shortcuts → Services once. No screen capture permission is needed for compression. The published 0.1.4 download does not include this feature.
+
+- Keep source dimensions (rounded down to even pixels), fit within 1080p or 720p, or set a decimal MB limit. Custom mode may reduce resolution or retry at a lower bitrate. It never publishes an oversized file. Other sizes are estimates and may exceed the original.
+- Output is a local HEVC or H.264 MP4 with the original frame timing and orientation and the first audio track converted to stereo AAC. HDR requires HEVC. Camera-specific dynamic metadata, subtitles and additional tracks may be lost. Keep originals.
+- Choose an output folder or use the replay folder. Filename collisions are numbered, never overwritten. Closing during encoding minimizes the window; cancel explicitly to stop. Transcoding uses additional system resources.
+
 ## Privacy and performance
 
 - **The shortcut saves footage; it doesn’t start recording.** With permission, FlashPill begins buffering the screen and pointer at launch. Notifications, chats and sensitive windows may be visible. Pause from the menu bar before handling private information. Pausing, locking, sleeping or quitting clears unsaved replays without deleting saved files.
