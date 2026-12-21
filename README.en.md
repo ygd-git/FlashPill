@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/icon.png" width="104" alt="FlashPill icon"></p>
 <h1 align="center">FlashPill 闪回胶囊</h1>
 <p align="center"><strong>Let it happen. Then decide what to keep.</strong></p>
-<p align="center">Native macOS 14+ · 0.1.4 · Simplified Chinese UI · <a href="README.md">简体中文</a> · <a href="PRIVACY.md#english">Privacy</a> · <a href="LICENSE">MIT</a></p>
-<p align="center"><a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.4/FlashPill-0.1.4.dmg"><strong>Download DMG · Apple Silicon</strong></a> · <a href="https://ygd-git.github.io/FlashPill/">Website</a> · <a href="https://github.com/ygd-git/FlashPill/releases/tag/v0.1.4">Release notes</a> · <a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.4/FlashPill-0.1.4.dmg.sha256">SHA-256</a></p>
+<p align="center">Native macOS 14+ · 0.1.5 · Simplified Chinese UI · <a href="README.md">简体中文</a> · <a href="PRIVACY.md#english">Privacy</a> · <a href="LICENSE">MIT</a></p>
+<p align="center"><a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.5/FlashPill-0.1.5.dmg"><strong>Download DMG · Apple Silicon</strong></a> · <a href="https://ygd-git.github.io/FlashPill/">Website</a> · <a href="https://github.com/ygd-git/FlashPill/releases/tag/v0.1.5">Release notes</a> · <a href="https://github.com/ygd-git/FlashPill/releases/download/v0.1.5/FlashPill-0.1.5.dmg.sha256">SHA-256</a></p>
 
 Think of a camera’s pre-record mode, but for your Mac. FlashPill runs in the menu bar and keeps a rolling window of recent screen activity in memory. When something worth keeping happens, press **⌃⌥R (Control + Option + R)** to save it as an MP4. By default, FlashPill buffers 60 seconds and saves the last 30.
 
@@ -22,7 +22,7 @@ Think of a camera’s pre-record mode, but for your Mac. FlashPill runs in the m
 
 ## Updates and feedback
 
-**One manual upgrade is required.** If you’re using 0.1.3 or earlier, install 0.1.4 from the link above. You can then check for future releases in the app.
+**One manual upgrade may be required.** If you’re using 0.1.3 or earlier, install 0.1.5 from the link above. You can then check for future releases in the app.
 
 - **Check for updates.** Choose **检查更新** in the menu bar to see the latest stable GitHub release and its release notes. Skip that version or choose **稍后提醒** for a reminder in 24 hours (at next launch if the app is closed). Manual checks still show skipped versions. Automatic checks are off by default. If you opt in, FlashPill checks at most once every 24 hours while running. Change this in **设置 → 关于与反馈** (Settings → About & Feedback).
 - **Install manually.** Checking never downloads an installer. When you click **下载并校验** (Download & Verify), FlashPill fetches the DMG and checksum file from GitHub, verifies SHA-256 and guides you through manual installation if the checksum matches. **Save any replays you want to keep and wait for exports to finish before quitting the old app.** Quitting clears the buffer. Switching signatures, for example from a locally signed build to a community build, may prompt macOS to request Screen Recording and Microphone access again.
@@ -70,7 +70,7 @@ At save time, FlashPill mixes available audio using the current levels into **on
 
 Drop one locally decodable MP4, MOV or M4V onto the pill, choose **压缩视频** from the menu bar or use the compression action on a recent clip.
 
-Finder also offers two Services on a right-click: **闪回胶囊 · 压缩视频…** opens the window, and **闪回胶囊 · 一键压缩** runs the balanced preset in the background without a window or focus change and reports the result through the pill. Both write next to the original file. If the items are missing after installation, log out and back in, or open System Settings → Keyboard → Keyboard Shortcuts → Services once. No screen capture permission is needed for compression. The published 0.1.4 download does not include this feature.
+Finder also offers two Services on a right-click: **闪回胶囊 · 压缩视频…** opens the window, and **闪回胶囊 · 一键压缩** runs the balanced preset in the background without a window or focus change and reports the result through the pill. Both write next to the original file. If the items are missing after installation, log out and back in, or open System Settings → Keyboard → Keyboard Shortcuts → Services once. No screen capture permission is needed for compression. The published 0.1.5 download does not include this feature.
 
 - Keep source dimensions (rounded down to even pixels), fit within 1080p or 720p, or set a decimal MB limit. Custom mode may reduce resolution or retry at a lower bitrate. It never publishes an oversized file. Other sizes are estimates and may exceed the original.
 - Output is a local HEVC or H.264 MP4 with the original frame timing and orientation and the first audio track converted to stereo AAC. HDR requires HEVC. Camera-specific dynamic metadata, subtitles and additional tracks may be lost. Keep originals.
